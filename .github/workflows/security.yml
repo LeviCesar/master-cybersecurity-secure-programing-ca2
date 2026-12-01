@@ -37,5 +37,11 @@ jobs:
       - name: Run application and business-logic tests
         run: python -m pytest -q
 
+      - name: Verify SAST positive control
+        run: python -m security.run_sast --verify-control
+
+      - name: Run SAST
+        run: python -m security.run_sast
+
       - name: Audit installed dependencies
         run: pip-audit
